@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <title>Подслушано Металлострой | Главный канал и сообщества</title>
+    <meta name="description" content="Официальный навигатор по каналам посёлка Металлострой. Подслушано, предложка, приват-клуб и чат знакомств — всё в Telegram.">
+    <meta name="theme-color" content="#2AABEE">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            background: linear-gradient(145deg, #f4f7fc 0%, #eef2f6 100%);
+            min-height: 100vh;
+            padding: 1.5rem 1rem 2rem;
+            color: #1f2a3e;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.68);
+            backdrop-filter: blur(2px);
+            border-radius: 2.5rem;
+            box-shadow: 0 20px 40px -12px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.02);
+            overflow: hidden;
+            padding: 1.8rem 1.5rem 2rem;
+            transition: all 0.2s ease;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #2AABEE10;
+            border-radius: 100px;
+            padding: 0.3rem 1rem;
+            margin-bottom: 1rem;
+            backdrop-filter: blur(4px);
+        }
+        .logo span {
+            font-size: 2rem;
+            margin-right: 0.5rem;
+        }
+        .logo h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1f2a3e 0%, #2AABEE 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .subhead {
+            font-size: 0.95rem;
+            color: #4a5b6e;
+            background: #ffffffcc;
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            backdrop-filter: blur(2px);
+            font-weight: 500;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.7rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(42,171,238,0.2);
+            padding-bottom: 0.8rem;
+        }
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 0.7rem 1.4rem;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: inherit;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #4f5f73;
+            background: #ffffffcc;
+            backdrop-filter: blur(2px);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tab-btn i {
+            font-style: normal;
+            font-size: 1.2rem;
+        }
+        .tab-btn:hover {
+            background: white;
+            color: #1f2a3e;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px -8px rgba(0,0,0,0.15);
+        }
+        .tab-btn.active {
+            background: #2AABEE;
+            color: white;
+            box-shadow: 0 8px 16px -6px #2AABEE40;
+        }
+
+        .tab-contents {
+            position: relative;
+            min-height: 480px;
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.25s ease forwards;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .channel-card {
+            background: #ffffff;
+            border-radius: 1.8rem;
+            padding: 1.8rem;
+            box-shadow: 0 15px 30px -12px rgba(0, 0, 0, 0.12);
+            transition: all 0.2s;
+            border: 1px solid #ffffff80;
+        }
+        .channel-icon {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+            background: #f0f5fa;
+            padding: 0.7rem;
+            border-radius: 28px;
+            line-height: 1;
+        }
+        .channel-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0.5rem 0 0.25rem;
+            letter-spacing: -0.3px;
+            background: linear-gradient(125deg, #1f2a3e, #2A5C8E);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .channel-badge {
+            font-size: 0.75rem;
+            background: #eef3fc;
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            color: #2AABEE;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .description {
+            color: #2c3d55;
+            line-height: 1.5;
+            margin: 1rem 0 1.5rem;
+            font-size: 0.98rem;
+            background: #fafdff;
+            padding: 1rem;
+            border-radius: 1.2rem;
+            border-left: 3px solid #2AABEE;
+        }
+        .description p {
+            margin-bottom: 0.8rem;
+        }
+        .description p:last-child {
+            margin-bottom: 0;
+        }
+        .link-box {
+            background: #f5f9fe;
+            border-radius: 1.2rem;
+            padding: 0.9rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 0.5rem;
+        }
+        .tg-link {
+            font-family: monospace;
+            font-size: 0.85rem;
+            word-break: break-all;
+            color: #2AABEE;
+            background: #eaf3fc;
+            padding: 0.4rem 0.8rem;
+            border-radius: 32px;
+            font-weight: 500;
+        }
+        .btn-telegram {
+            background: #2AABEE;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            text-decoration: none;
+            box-shadow: 0 4px 8px rgba(42,171,238,0.2);
+        }
+        .btn-telegram:hover {
+            background: #1c8fc9;
+            transform: scale(0.97);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .btn-telegram:active {
+            transform: scale(0.96);
+        }
+
+        footer {
+            margin-top: 2.5rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #5f6f82;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            padding-top: 1.5rem;
+            font-weight: 500;
+        }
+        footer span {
+            opacity: 0.7;
+        }
+        .warning-note {
+            font-size: 0.7rem;
+            margin-top: 1rem;
+            text-align: center;
+            color: #8e9eaf;
+        }
+        @media (max-width: 520px) {
+            .container {
+                padding: 1.2rem 1rem 1.5rem;
+            }
+            .channel-title {
+                font-size: 1.5rem;
+            }
+            .tab-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+            .link-box {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .btn-telegram {
+                align-self: stretch;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="logo">
+            <span>🏘️</span>
+            <h1>Металлострой LIVE</h1>
+        </div>
+        <div class="subhead">
+            📍 официальный навигатор по тг-сообществам
+        </div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="main">
+            <i>🎙️</i> Главный канал
+        </button>
+        <button class="tab-btn" data-tab="propose">
+            <i>📢</i> Предложка
+        </button>
+        <button class="tab-btn" data-tab="private">
+            <i>🔞</i> Приват (18+)
+        </button>
+        <button class="tab-btn" data-tab="dating">
+            <i>💞</i> Знакомства
+        </button>
+    </div>
+
+    <div class="tab-contents">
+        <!-- Вкладка ГЛАВНЫЙ КАНАЛ (Подслушано Металлострой) -->
+        <div class="tab-content active" id="main">
+            <div class="channel-card">
+                <div class="channel-icon">🎙️</div>
+                <h2 class="channel-title">Подслушано Металлострой</h2>
+                <div class="channel-badge">⭐ ОСНОВНОЙ КАНАЛ ПОСЁЛКА</div>
+                <div class="description">
+                    <p>🏆 <strong>Самый авторитетный голос Металлостроя!</strong> Здесь публикуются самые важные новости, обсуждения, события и инсайды. Именно сюда стекается вся информация от жителей — проверенная, интересная и злободневная. <strong>Подслушано Металлострой</strong> — это сердце нашего комьюнити: ДТП, коммунальные проблемы, радости, слёзы, победы и, конечно, легендарные истории района.</p>
+                    <p>📅 <strong>Почему стоит подписаться?</strong> Вы всегда будете в курсе отключений воды, происшествий, графика вывоза мусора, культурных мероприятий и главных сплетен. Канал ведётся жителями для жителей, без цензуры, но с модерацией для вашей же безопасности. Это твой личный информационный щит в мире посёлка.</p>
+                    <p>🤝 Присоединяйся к тысячам подписчиков! Нажимай на кнопку ниже и становись частью большого движения. Здесь тебя ждут ежедневные посты, опросы, розыгрыши и живое общение в комментариях. <strong>Подслушано Металлострой — правда и только правда!</strong></p>
+                </div>
+                <div class="link-box">
+                    <span class="tg-link">📢 t.me/metallostroys</span>
+                    <a href="https://t.me/metallostroys" target="_blank" rel="noopener noreferrer" class="btn-telegram">
+                        📲 Перейти в главный канал →
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Вкладка ПРЕДЛОЖКА -->
+        <div class="tab-content" id="propose">
+            <div class="channel-card">
+                <div class="channel-icon">📣</div>
+                <h2 class="channel-title">Предложка Металлострой</h2>
+                <div class="channel-badge">🗳️ Бот для новостей & предложок</div>
+                <div class="description">
+                    <p>🔥 <strong>Главный информационный рупор посёлка!</strong> Сюда каждый может анонимно или открыто скинуть любую информацию: от сломанной лавочки до радостного события. Жители делятся слухами, фото, обращениями в УК и просто жизненными историями. Модераторы выбирают лучший контент и публикуют в основных каналах.</p>
+                    <p>📌 Бот <strong>@MetallostroysBot</strong> работает 24/7. Зафиксирована ДТП? Нашёл клад? Организуешь субботник? Расскажи всем! Твоя новость может попасть в «Подслушано» и собрать сотни реакций. Стань голосом Металлостроя — делись информацией без цензуры (в рамках разумного).</p>
+                    <p>✨ <strong>Что можно отправить:</strong> видео, текстовые истории, критику, идеи для развития, юмор, важные даты — всё, что касается жизни нашего микрорайона.</p>
+                </div>
+                <div class="link-box">
+                    <span class="tg-link">🤖 @MetallostroysBot</span>
+                    <a href="https://t.me/MetallostroysBot" target="_blank" rel="noopener noreferrer" class="btn-telegram">
+                        📲 Написать боту → 
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Вкладка ПРИВАТ (треш) -->
+        <div class="tab-content" id="private">
+            <div class="channel-card">
+                <div class="channel-icon">💀</div>
+                <h2 class="channel-title">Приват Металлострой [18+]</h2>
+                <div class="channel-badge">⚠️ Закрытый клуб / треш-контент</div>
+                <div class="description">
+                    <p>🔞 <strong>Строго 18+! Вход только для психически устойчивых.</strong> Здесь публикуют то, что никогда не попадет в паблик: сливы, отборный треш, жёсткий юмор, мемы на грани, откровенные сплетни и контент «без купюр». Сообщество для своих — чат живёт по внутренним законам, каждую неделю новые приглашения.</p>
+                    <p>🤫 Администраторы не фильтруют информацию, поэтому можно наткнуться на нецензурную брань, эротику, политический трэш и просто дичь. Анонимность частично сохранена, но будь готов к провокациям. Если вы утончённая натура – проходите мимо. Здесь смеются над всем и вся.</p>
+                    <p>🔥 <strong>Ссылка-приглашение активна ограниченное время.</strong> Переходи по ссылке, принимай правила и погружайся в тёмную сторону Металлостроя. Не показывай детям и впечатлительным людям.</p>
+                </div>
+                <div class="link-box">
+                    <span class="tg-link">🔗 t.me/+4dZ7SKdgM5sxZWYy</span>
+                    <a href="https://t.me/+4dZ7SKdgM5sxZWYy" target="_blank" rel="noopener noreferrer" class="btn-telegram">
+                        🚪 Ворваться в приват →
+                    </a>
+                </div>
+                <div class="warning-note" style="margin-top: 12px; color:#c2410c;">❗ Контент может шокировать, оскорблять чувства. Нажимая "Ворваться", вы подтверждаете, что вам есть 18 лет.</div>
+            </div>
+        </div>
+
+        <!-- Вкладка ЗНАКОМСТВА -->
+        <div class="tab-content" id="dating">
+            <div class="channel-card">
+                <div class="channel-icon">💑</div>
+                <h2 class="channel-title">Знакомства Металлострой</h2>
+                <div class="channel-badge">💬 Общение, флирт, дружба</div>
+                <div class="description">
+                    <p>❤️ <strong>Найди свою компанию или вторую половинку!</strong> Ежедневно десятки жителей поселка и соседних районов знакомятся здесь. Канал создан для тёплого общения без осуждения. Ищешь соседа по пивку, партнёра для пробежек, просто хорошего собеседника или любовь всей жизни? — тебе сюда.</p>
+                    <p>📸 Здесь можно размещать анкеты, публиковать фото (с соблюдением правил), анонсировать встречи, флиртовать и обсуждать всё, что связано с отношениями. Атмосфера максимально дружелюбная, модераторы блокируют только откровенных ботов и хамов.</p>
+                    <p>🥰 Также выкладываются объявления о пропаже домашних питомцев, совместные походы в кино, игровые вечера и даже кулинарные батлы. Стань частью комьюнити, где настоящие люди ищут настоящие связи.</p>
+                </div>
+                <div class="link-box">
+                    <span class="tg-link">💞 t.me/findmetallostroy</span>
+                    <a href="https://t.me/findmetallostroy" target="_blank" rel="noopener noreferrer" class="btn-telegram">
+                        💌 Перейти к знакомствам →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        © Подслушано Металлострой <span>• 2025 • независимый навигатор</span><br>
+        <span style="font-size:0.7rem;">Все ссылки ведут в официальные Telegram-сообщества. Будьте вежливы и соблюдайте правила.</span>
+    </footer>
+</div>
+
+<script>
+    (function() {
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        function activateTab(tabId) {
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            const activeContent = document.getElementById(tabId);
+            if (activeContent) {
+                activeContent.classList.add('active');
+            }
+            tabBtns.forEach(btn => {
+                btn.classList.remove('active');
+                const btnTab = btn.getAttribute('data-tab');
+                if (btnTab === tabId) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const tabId = btn.getAttribute('data-tab');
+                if (tabId === 'main') activateTab('main');
+                else if (tabId === 'propose') activateTab('propose');
+                else if (tabId === 'private') activateTab('private');
+                else if (tabId === 'dating') activateTab('dating');
+            });
+        });
+
+        if(window.location.hash) {
+            const hash = window.location.hash.slice(1);
+            if (hash === 'main' || hash === 'propose' || hash === 'private' || hash === 'dating') {
+                activateTab(hash);
+            }
+        }
+    })();
+</script>
+</body>
+</html>
